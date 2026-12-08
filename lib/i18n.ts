@@ -95,6 +95,11 @@ const dictionaries = {
     showFavoritesOnly: "Kegemaran",
     priceHistory: "Sejarah harga",
     submitAnother: "Hantar kedai lain",
+    backToShops: "Semua kedai",
+    shopDetails: "Butiran kedai",
+    openHoursLabel: "Waktu operasi",
+    shopDetailsNote:
+      "Harga dan waktu operasi boleh berubah. Sahkan melalui telefon sebelum ke kedai.",
     myGas: {
       title: "Gas Saya",
       subtitle: "Rekod tong gas anda dan bila ia akan habis.",
@@ -199,6 +204,11 @@ const dictionaries = {
     showFavoritesOnly: "Favorites",
     priceHistory: "Price history",
     submitAnother: "Submit another shop",
+    backToShops: "All shops",
+    shopDetails: "Shop details",
+    openHoursLabel: "Operating hours",
+    shopDetailsNote:
+      "Prices and operating hours can change. Confirm by phone before visiting.",
     myGas: {
       title: "My Gas",
       subtitle: "Track your gas cylinders and when they will run out.",
@@ -296,6 +306,10 @@ const dictionaries = {
     showFavoritesOnly: "收藏",
     priceHistory: "价格历史",
     submitAnother: "提交另一家店铺",
+    backToShops: "所有店铺",
+    shopDetails: "店铺详情",
+    openHoursLabel: "营业时间",
+    shopDetailsNote: "价格和营业时间可能变动。到店前请先致电确认。",
     myGas: {
       title: "我的煤气",
       subtitle: "记录您的煤气桶以及预计用完日期。",
@@ -401,6 +415,11 @@ const dictionaries = {
     showFavoritesOnly: "பிடித்தவை",
     priceHistory: "விலை வரலாறு",
     submitAnother: "மற்றொரு கடை சமர்ப்பி",
+    backToShops: "அனைத்து கடைகள்",
+    shopDetails: "கடை விவரங்கள்",
+    openHoursLabel: "இயங்கும் நேரம்",
+    shopDetailsNote:
+      "விலை மற்றும் இயங்கும் நேரம் மாறலாம். செல்லும் முன் தொலைபேசியில் உறுதிசெய்யவும்.",
     myGas: {
       title: "என் எரிவாயு",
       subtitle:

@@ -19,6 +19,7 @@ import { AvailabilityBadge } from "./availability-badge"
 
 type ShopCardProps = {
   dictionary: Dictionary
+  locale: string
   shop: UiShop
 }
 
@@ -27,7 +28,7 @@ function subscribeFavorites(callback: () => void) {
   return () => window.removeEventListener("carigas:favorites-changed", callback)
 }
 
-export function ShopCard({ dictionary, shop }: ShopCardProps) {
+export function ShopCard({ dictionary, locale, shop }: ShopCardProps) {
   const isFav = useSyncExternalStore(
     subscribeFavorites,
     () => isFavorite(shop.id),
@@ -45,7 +46,12 @@ export function ShopCard({ dictionary, shop }: ShopCardProps) {
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="font-black tracking-[-0.04em] text-foreground">
-            {shop.name}
+            <a
+              href={`/${locale}/shop/${shop.id}`}
+              className="transition hover:text-primary"
+            >
+              {shop.name}
+            </a>
           </h2>
           <p className="mt-1 text-xs leading-5 text-muted-foreground">
             {shop.address}

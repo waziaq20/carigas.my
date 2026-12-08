@@ -245,7 +245,12 @@ export function ShopListView({ dictionary, locale, shops }: ShopListViewProps) {
             />
           ) : (
             filteredShops.map((shop) => (
-              <ShopCard key={shop.id} dictionary={dictionary} shop={shop} />
+              <ShopCard
+                key={shop.id}
+                dictionary={dictionary}
+                locale={locale}
+                shop={shop}
+              />
             ))
           )}
         </div>

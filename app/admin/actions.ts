@@ -108,8 +108,10 @@ function getShopData(formData: FormData): AdminShopData {
 function revalidatePublicShopPages() {
   for (const locale of locales) {
     revalidatePath(`/${locale}`)
+    revalidatePath(`/${locale}/shop/[id]`, "page")
   }
 
+  revalidatePath("/sitemap.xml")
   revalidatePath(adminHomePath)
 }
 
