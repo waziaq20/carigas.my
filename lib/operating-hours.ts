@@ -18,7 +18,7 @@ export function parseOpenHours(json: string | null): OpenHoursMap | null {
   }
 }
 
-function parseTimeRange(
+export function parseTimeRange(
   range: string
 ): { openMin: number; closeMin: number } | null {
   const parts = range.split("-")

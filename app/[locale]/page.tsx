@@ -5,7 +5,8 @@ import { HomePage } from "@/components/home-page"
 import { getDictionary, isLocale, locales } from "@/lib/i18n"
 import { prisma } from "@/lib/prisma"
 import { mapShopToUiShop } from "@/lib/shops"
-import type { UiShop } from "@/types"
+import { buildStoreJsonLd, stringifyJsonLd } from "@/lib/structured-data"
+import type { ShopRecord } from "@/types"
 
 const siteUrl = "https://carigas.my"
 
@@ -76,7 +77,7 @@ export async function generateMetadata({
   }
 }
 
-function buildJsonLd(locale: string, shops: UiShop[]) {
+function buildJsonLd(locale: string, shops: ShopRecord[]) {
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -102,19 +103,7 @@ function buildJsonLd(locale: string, shops: UiShop[]) {
         itemListElement: shops.map((shop, index) => ({
           "@type": "ListItem",
           position: index + 1,
-          item: {
-            "@type": "Store",
-            "@id": `${siteUrl}/${locale}#shop-${shop.id}`,
-            name: shop.name,
-            address: shop.address,
-            telephone: shop.phone ?? undefined,
-            priceRange: shop.price ?? undefined,
-            geo: {
-              "@type": "GeoCoordinates",
-              latitude: shop.lat,
-              longitude: shop.lng,
-            },
-          },
+          item: buildStoreJsonLd(shop, locale),
         })),
       },
     ],
@@ -150,9 +139,7 @@ export default async function Page({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(buildJsonLd(locale, uiShops)),
-        }}
+        dangerouslySetInnerHTML={{ __html: stringifyJsonLd(buildJsonLd(locale, shops)) }}
       />
       <HomePage
         dictionary={dictionary}

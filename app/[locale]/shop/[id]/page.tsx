@@ -15,6 +15,11 @@ import { formatOpenHours, isShopOpenNow } from "@/lib/operating-hours"
 import { formatMalaysianPhoneDisplay } from "@/lib/phone"
 import { prisma } from "@/lib/prisma"
 import { formatShopPrice } from "@/lib/shops"
+import {
+  buildBreadcrumbJsonLd,
+  buildStoreJsonLd,
+  stringifyJsonLd,
+} from "@/lib/structured-data"
 
 const siteUrl = "https://carigas.my"
 
@@ -106,27 +111,17 @@ export default async function ShopPage({ params }: ShopPageProps) {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Store",
-    "@id": `${siteUrl}/${locale}/shop/${shop.id}`,
-    name: shop.name,
-    address: shop.address,
-    telephone: shop.phone ?? undefined,
-    priceRange: price ?? undefined,
-    url: `${siteUrl}/${locale}/shop/${shop.id}`,
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: shop.lat,
-      longitude: shop.lng,
-    },
+    "@graph": [
+      buildStoreJsonLd(shop, locale),
+      buildBreadcrumbJsonLd(locale, shop),
+    ],
   }
 
   return (
     <main className="min-h-svh bg-background px-4 py-6 text-foreground sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
+        dangerouslySetInnerHTML={{ __html: stringifyJsonLd(jsonLd) }}
       />
 
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
